@@ -1,0 +1,255 @@
+/* ============================================================
+   CampusQuest – JavaFX Dark Glassmorphism Stylesheet
+   ============================================================ */
+
+/* ---------- Root / Global ---------- */
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-background-color: #0d0d1a;
+    -fx-text-fill: #e0e0f0;
+}
+
+/* ---------- Labels ---------- */
+.label {
+    -fx-text-fill: #e0e0f0;
+}
+
+.title-label {
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, #6c63ff, 30, 0.7, 0, 0);
+}
+
+.subtitle-label {
+    -fx-font-size: 16px;
+    -fx-text-fill: #a0a0c0;
+}
+
+.section-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6c63ff;
+    -fx-padding: 6 0 4 0;
+}
+
+.distance-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #a8ff78;
+    -fx-padding: 6 10 6 10;
+    -fx-background-color: rgba(168, 255, 120, 0.08);
+    -fx-background-radius: 8;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #6c63ff, #a855f7);
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 32 12 32;
+    -fx-background-radius: 30;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #6c63ff, 14, 0.4, 0, 4);
+}
+
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #7d75ff, #b966f8);
+    -fx-effect: dropshadow(gaussian, #6c63ff, 22, 0.6, 0, 6);
+}
+
+.btn-primary:pressed {
+    -fx-background-color: linear-gradient(to right, #5a52dd, #9744e0);
+    -fx-effect: dropshadow(gaussian, #6c63ff, 8, 0.3, 0, 2);
+}
+
+.btn-secondary {
+    -fx-background-color: rgba(108, 99, 255, 0.15);
+    -fx-text-fill: #a0a0ff;
+    -fx-font-size: 12px;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(108, 99, 255, 0.3);
+    -fx-border-radius: 20;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: rgba(108, 99, 255, 0.28);
+    -fx-border-color: rgba(108, 99, 255, 0.6);
+}
+
+.btn-find-path {
+    -fx-background-color: linear-gradient(to right, #11998e, #38ef7d);
+    -fx-text-fill: #0d0d1a;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 24;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #38ef7d, 12, 0.35, 0, 3);
+}
+
+.btn-find-path:hover {
+    -fx-background-color: linear-gradient(to right, #14b0a5, #4fff90);
+    -fx-effect: dropshadow(gaussian, #38ef7d, 20, 0.55, 0, 5);
+}
+
+/* ---------- ComboBox ---------- */
+.combo-box {
+    -fx-background-color: rgba(255, 255, 255, 0.07);
+    -fx-border-color: rgba(108, 99, 255, 0.35);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #e0e0f0;
+    -fx-font-size: 13px;
+    -fx-padding: 6 10 6 10;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e0e0f0;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #1a1a2e;
+    -fx-border-color: rgba(108,99,255,0.4);
+    -fx-border-radius: 8;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e0e0f0;
+    -fx-padding: 6 12 6 12;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: rgba(108, 99, 255, 0.25);
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #6c63ff;
+}
+
+/* ---------- TextField ---------- */
+.text-field {
+    -fx-background-color: rgba(255, 255, 255, 0.07);
+    -fx-border-color: rgba(108, 99, 255, 0.3);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #e0e0f0;
+    -fx-prompt-text-fill: #606080;
+    -fx-font-size: 13px;
+    -fx-padding: 8 12 8 12;
+}
+
+.text-field:focused {
+    -fx-border-color: #6c63ff;
+    -fx-effect: dropshadow(gaussian, #6c63ff, 8, 0.3, 0, 0);
+}
+
+/* ---------- Glass Panels ---------- */
+.glass-panel {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 16;
+}
+
+.side-panel {
+    -fx-background-color: rgba(13, 13, 40, 0.85);
+    -fx-border-color: rgba(108, 99, 255, 0.2);
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 16 12 16 12;
+    -fx-min-width: 220;
+    -fx-max-width: 220;
+}
+
+.info-card {
+    -fx-background-color: rgba(20, 20, 50, 0.95);
+    -fx-border-color: rgba(108, 99, 255, 0.5);
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 18 20 18 20;
+    -fx-effect: dropshadow(gaussian, #6c63ff, 20, 0.3, 0, 0);
+}
+
+/* ---------- ListView ---------- */
+.list-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #b0b0d0;
+    -fx-font-size: 12px;
+    -fx-padding: 5 8 5 8;
+}
+
+.list-view .list-cell:hover {
+    -fx-background-color: rgba(108, 99, 255, 0.15);
+    -fx-background-radius: 6;
+    -fx-text-fill: #e0e0f0;
+}
+
+.list-view .list-cell:selected {
+    -fx-background-color: rgba(108, 99, 255, 0.3);
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+}
+
+/* ---------- ScrollPane ---------- */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+    -fx-background-color: rgba(108, 99, 255, 0.4);
+    -fx-background-radius: 4;
+}
+
+.scroll-bar:vertical .track, .scroll-bar:horizontal .track {
+    -fx-background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* ---------- Separator ---------- */
+.separator .line {
+    -fx-border-color: rgba(108, 99, 255, 0.2);
+}
+
+/* ---------- Landing Screen ---------- */
+.landing-root {
+    -fx-background-color: linear-gradient(to bottom right, #0d0d1a, #1a0a2e, #0d1a2e);
+}
+
+.landing-tagline {
+    -fx-font-size: 15px;
+    -fx-text-fill: #7070a0;
+    -fx-font-style: italic;
+}
+
+/* ---------- Status Bar ---------- */
+.status-bar {
+    -fx-background-color: rgba(108, 99, 255, 0.1);
+    -fx-padding: 4 12 4 12;
+    -fx-border-color: rgba(108, 99, 255, 0.2);
+    -fx-border-width: 1 0 0 0;
+}
+
+.status-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #707090;
+}
