@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusQuest | Student Navigation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <header class="app-header">
+                <h1>CampusQuest</h1>
+                <p>Navigate your campus with ease</p>
+            </header>
+
+            <div class="panel">
+                <h2>Navigation</h2>
+                <div class="nav-form">
+                    <div class="input-group">
+                        <label>From:</label>
+                        <select id="sourceSelect">
+                            <option value="">Select Starting Point</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>To:</label>
+                        <select id="destSelect">
+                            <option value="">Select Destination</option>
+                        </select>
+                    </div>
+                    <button id="findPathBtn" class="primary-btn">Find Shortest Path</button>
+                    <div id="pathResult" class="result-text hidden"></div>
+                </div>
+            </div>
+
+            <div class="panel flex-panel">
+                <div class="half-panel">
+                    <h2>Favorites</h2>
+                    <ul id="favoritesList" class="item-list"></ul>
+                </div>
+                <div class="half-panel">
+                    <h2>History</h2>
+                    <ul id="historyList" class="item-list"></ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Map Area -->
+        <main class="map-container">
+            <div class="map-wrapper" id="mapWrapper">
+                <!-- SVG layer for edges -->
+                <svg id="edgesSvg" class="edges-svg"></svg>
+                <!-- Nodes will be injected here via JS -->
+                <div id="nodesContainer" class="nodes-container"></div>
+            </div>
+            
+            <!-- Floating Details Card -->
+            <div id="locationDetails" class="details-card hidden">
+                <button class="close-btn" id="closeDetails">&times;</button>
+                <h3 id="detailName">Location Name</h3>
+                <span class="badge" id="detailType">Type</span>
+                <div class="detail-info">
+                    <p><strong>Timings:</strong> <span id="detailTimings"></span></p>
+                    <p><strong>Capacity:</strong> <span id="detailCapacity"></span></p>
+                    <p><strong>Contact:</strong> <span id="detailContact"></span></p>
+                </div>
+                <div class="action-buttons">
+                    <button id="setAsStartBtn" class="action-btn">Set as Start</button>
+                    <button id="setAsDestBtn" class="action-btn">Set as Dest</button>
+                    <button id="toggleFavBtn" class="action-btn" title="Add/Remove Favorite">★ Fav</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

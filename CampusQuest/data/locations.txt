@@ -1,0 +1,11 @@
+# Format: ID|Name|Type|Timings|Capacity|Contact|X|Y
+main_gate|Main Gate|Entrance|24x7|100|Security: 999|400|550
+admin_block|Administrative Block|Admin|09:00-17:00|200|Admin Office: 101|400|450
+lib|Central Library|Academic|08:00-22:00|500|Librarian: 102|300|350
+canteen|Student Canteen|Food|07:30-21:00|150|Canteen Mgr: 103|500|350
+cs_dept|Computer Science Department|Academic|08:00-18:00|800|HOD CS: 104|200|200
+ece_dept|Electronics Department|Academic|08:00-18:00|700|HOD ECE: 105|400|200
+auditorium|Main Auditorium|Event|On Event|1000|Event Coord: 106|600|200
+sports_complex|Sports Complex|Recreation|06:00-20:00|300|Sports Coach: 107|600|450
+hostel_a|Boys Hostel A|Accommodation|24x7|400|Warden A: 108|100|500
+hostel_b|Girls Hostel B|Accommodation|24x7|400|Warden B: 109|700|500

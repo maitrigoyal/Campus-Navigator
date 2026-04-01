@@ -1,0 +1,6 @@
+node_modules/
+bin/
+data/favorites.txt
+data/history.txt
+*.class
+.env

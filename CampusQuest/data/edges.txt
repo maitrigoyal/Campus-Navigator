@@ -1,0 +1,16 @@
+# Format: ID1|ID2|DistanceInMeters
+main_gate|admin_block|100
+main_gate|hostel_a|350
+main_gate|hostel_b|350
+admin_block|lib|150
+admin_block|canteen|150
+admin_block|sports_complex|250
+lib|cs_dept|180
+lib|ece_dept|150
+canteen|ece_dept|180
+canteen|auditorium|150
+cs_dept|ece_dept|200
+ece_dept|auditorium|220
+auditorium|sports_complex|280
+hostel_a|cs_dept|400
+hostel_b|sports_complex|100
