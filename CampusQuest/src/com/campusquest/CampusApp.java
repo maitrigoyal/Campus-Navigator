@@ -16,9 +16,9 @@ public class CampusApp {
         loadData(graph, searchSystem);
 
         try {
-            CampusQuestServer server = new CampusQuestServer(8080, graph, searchSystem, historySystem);
+            CampusQuestServer server = new CampusQuestServer(9000, graph, searchSystem, historySystem);
             server.start();
-            System.out.println("Open your browser and navigate to http://localhost:8080/");
+            System.out.println("Open your browser and navigate to http://localhost:9000/");
         } catch (IOException e) {
             System.err.println("Failed to start server: " + e.getMessage());
         }

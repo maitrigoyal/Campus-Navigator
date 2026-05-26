@@ -1,15 +1,10 @@
-/* ============================================================
-   CampusQuest – JavaFX Dark Glassmorphism Stylesheet
-   ============================================================ */
 
-/* ---------- Root / Global ---------- */
 .root {
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
     -fx-background-color: #0d0d1a;
     -fx-text-fill: #e0e0f0;
 }
 
-/* ---------- Labels ---------- */
 .label {
     -fx-text-fill: #e0e0f0;
 }
@@ -42,7 +37,6 @@
     -fx-background-radius: 8;
 }
 
-/* ---------- Buttons ---------- */
 .btn-primary {
     -fx-background-color: linear-gradient(to right, #6c63ff, #a855f7);
     -fx-text-fill: white;

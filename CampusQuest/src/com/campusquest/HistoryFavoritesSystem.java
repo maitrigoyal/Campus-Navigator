@@ -4,13 +4,10 @@ import java.io.*;
 import java.util.*;
 
 public class HistoryFavoritesSystem {
-    // Session history using Stack (Last In, First Out)
     private Stack<String> searchHistory;
 
-    // Favorites using LinkedList
     private LinkedList<String> favorites;
     
-    // File paths for persistence
     private final String favoritesFile = "data/favorites.txt";
     private final String historyFile = "data/history.txt";
 
@@ -18,23 +15,20 @@ public class HistoryFavoritesSystem {
         searchHistory = new Stack<>();
         favorites = new LinkedList<>();
         
-        // Ensure data directory exists
         new File("data").mkdirs();
         
         loadFavorites();
         loadHistory();
     }
 
-    // --- HISTORY ---
     public void addToHistory(String locationId) {
         searchHistory.push(locationId);
         saveHistory();
     }
 
     public List<String> getHistory() {
-        // Return a copy to avoid exposing the internal stack
         List<String> histList = new ArrayList<>(searchHistory);
-        Collections.reverse(histList); // Most recent first
+        Collections.reverse(histList); 
         return histList;
     }
 
@@ -58,13 +52,11 @@ public class HistoryFavoritesSystem {
                 }
             }
         } catch (FileNotFoundException e) {
-            // File doesn't exist yet, that's fine
         } catch (IOException e) {
             System.err.println("Error loading history: " + e.getMessage());
         }
     }
 
-    // --- FAVORITES ---
     public void addFavorite(String locationId) {
         if (!favorites.contains(locationId)) {
             favorites.add(locationId);
@@ -102,7 +94,6 @@ public class HistoryFavoritesSystem {
                 }
             }
         } catch (FileNotFoundException e) {
-            // File doesn't exist yet, that's fine
         } catch (IOException e) {
             System.err.println("Error loading favorites: " + e.getMessage());
         }

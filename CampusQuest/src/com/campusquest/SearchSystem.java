@@ -3,7 +3,6 @@ package com.campusquest;
 import java.util.*;
 
 public class SearchSystem {
-    // HashMap for fast O(1) lookups by ID
     private Map<String, Location> locationMap;
 
     public SearchSystem() {

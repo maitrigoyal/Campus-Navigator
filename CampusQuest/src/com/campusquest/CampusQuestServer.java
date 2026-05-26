@@ -24,10 +24,10 @@ public class CampusQuestServer {
 
         server = HttpServer.create(new InetSocketAddress(port), 0);
         
-        // Static File Handlers (Frontend)
-        server.createContext("/", new StaticFileHandler("public/index.html", "text/html"));
-        server.createContext("/styles.css", new StaticFileHandler("public/styles.css", "text/css"));
-        server.createContext("/script.js", new StaticFileHandler("public/script.js", "application/javascript"));
+        server.createContext("/", new StaticFileHandler("web/index.html", "text/html"));
+        server.createContext("/styles.css", new StaticFileHandler("web/styles.css", "text/css"));
+        server.createContext("/app.js", new StaticFileHandler("web/app.js", "application/javascript"));
+        server.createContext("/data.js", new StaticFileHandler("web/data.js", "application/javascript"));
 
         // API endpoints
         server.createContext("/api/locations", new ApiLocationsHandler());

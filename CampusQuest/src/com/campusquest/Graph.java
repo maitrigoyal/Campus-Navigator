@@ -3,10 +3,8 @@ package com.campusquest;
 import java.util.*;
 
 public class Graph {
-    // Map of Location ID to Location object
     private Map<String, Location> locations;
     
-    // Adjacency list: Map of Location ID to List of Edges (connected locations and distances)
     private Map<String, List<Edge>> adjacencyList;
 
     public Graph() {
@@ -21,7 +19,6 @@ public class Graph {
 
     public void addEdge(String srcId, String destId, int distance) {
         adjacencyList.get(srcId).add(new Edge(destId, distance));
-        // Assuming undirected graph for campus walking paths
         adjacencyList.get(destId).add(new Edge(srcId, distance));
     }
 
@@ -56,7 +53,7 @@ public class Graph {
     // Dijkstra's Algorithm for Shortest Path
     public PathResult findShortestPath(String startId, String endId) {
         if (!locations.containsKey(startId) || !locations.containsKey(endId)) {
-            return null; // Invalid locations
+            return null; 
         }
 
         Map<String, Integer> distances = new HashMap<>();
@@ -75,11 +72,11 @@ public class Graph {
             String currId = current.id;
 
             if (currId.equals(endId)) {
-                break; // Found shortest path to destination
+                break; 
             }
 
             if (current.distance > distances.get(currId)) {
-                continue; // Stale entry in PriorityQueue
+                continue; 
             }
 
             for (Edge edge : adjacencyList.getOrDefault(currId, new ArrayList<>())) {
@@ -94,12 +91,11 @@ public class Graph {
             }
         }
 
-        // Reconstruct path
         List<Location> path = new ArrayList<>();
         String currentId = endId;
         
         if (distances.get(endId) == Integer.MAX_VALUE) {
-            return null; // No path found
+            return null; 
         }
         
         while (currentId != null) {
@@ -110,7 +106,6 @@ public class Graph {
         return new PathResult(path, distances.get(endId));
     }
 
-    // Helper class for Priority Queue
     private static class NodeDistance {
         String id;
         int distance;

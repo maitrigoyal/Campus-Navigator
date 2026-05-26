@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Premium Campus Navigation with Real-time Pathfinding">
+    <title>CampusQuest | Premium Campus Navigator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="icon" style="font-size: 28px;">🏫</span>
+                    <h1>CampusQuest</h1>
+                </div>
+                <p class="tagline">Explore your campus with ease</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3>FIND ROUTE</h3>
+                    <div class="input-group">
+                        <label for="startNode">Starting Location</label>
+                        <select id="startNode" class="glass-input">
+                            <option value="">Select origin...</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="endNode">Destination</label>
+                        <select id="endNode" class="glass-input">
+                            <option value="">Select destination...</option>
+                        </select>
+                    </div>
+                    <button id="findPathBtn" class="btn btn-primary">
+                       <span class="btn-icon">⚡</span> Calculate Best Route
+                    </button>
+                </div>
+
+                <div class="nav-section" id="routeResult" style="display: none;">
+                    <h3>ROUTE DETAILS</h3>
+                    <div class="distance-badge">
+                        <span id="totalDistance">--</span>
+                        <span>meters</span>
+                    </div>
+                    <ul id="pathSteps" class="steps-list"></ul>
+                </div>
+
+                <div class="nav-section">
+                    <h3>RECENT ACTIVITY</h3>
+                    <ul id="historyList" class="compact-list">
+                        <li class="empty-msg">No recent activity</li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="dot pulse"></span>
+                    <span id="statusText">System Ready</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar glass">
+                <div class="search-container">
+                   <span class="search-icon">🔍</span>
+                   <input type="text" id="mapSearch" placeholder="Search for buildings, labs, or depts..." class="search-input">
+                </div>
+                <div class="user-actions">
+                    <button class="ctrl-btn glass" title="Favourites">⭐</button>
+                    <button class="ctrl-btn glass" title="Settings">⚙️</button>
+                </div>
+            </header>
+
+            <div class="map-viewport glass">
+                <div class="map-controls">
+                    <button id="zoomIn" class="ctrl-btn glass" title="Zoom In">+</button>
+                    <button id="zoomOut" class="ctrl-btn glass" title="Zoom Out">-</button>
+                    <button id="resetView" class="ctrl-btn glass" title="Fit to Screen">▢</button>
+                </div>
+                <canvas id="campusMap"></canvas>
+                
+                <div id="infoCard" class="info-card glass" style="display: none;">
+                    <button id="closeCard" class="close-btn" aria-label="Close card">✕</button>
+                    <div class="card-header">
+                        <span id="cardIcon" class="card-large-icon">📍</span>
+                        <div class="title-wrap">
+                            <h2 id="cardName">Location Name</h2>
+                            <span id="cardType" class="badge">Type</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-row">
+                            <span class="label">🕐 Opening Hours</span>
+                            <span id="cardTimings" class="val">--</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">👥 Max Capacity</span>
+                            <span id="cardCapacity" class="val">--</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">📞 Contact Info</span>
+                            <span id="cardContact" class="val">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

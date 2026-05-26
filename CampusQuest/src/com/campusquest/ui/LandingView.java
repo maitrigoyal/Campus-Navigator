@@ -15,15 +15,12 @@ import javafx.util.Duration;
 import com.campusquest.Graph;
 import com.campusquest.HistoryFavoritesSystem;
 
-/**
- * LandingView is the FIRST SCREEN the user sees.
- * It's like the "Welcome" page of a website.
- */
+
 public class LandingView {
 
-    private final Stage stage;       // The main window
-    private final Graph graph;       // Our campus data
-    private final HistoryFavoritesSystem hfs; // Persistence system
+    private final Stage stage;       
+    private final Graph graph;       
+    private final HistoryFavoritesSystem hfs; 
 
     public LandingView(Stage stage, Graph graph, HistoryFavoritesSystem hfs) {
         this.stage = stage;
@@ -31,33 +28,24 @@ public class LandingView {
         this.hfs = hfs;
     }
 
-    /**
-     * This method builds the whole UI for this screen and returns it as a 'Scene'.
-     */
+    
     public Scene buildScene() {
-        // ── Root stack (canvas background + content overlay) ──────────────
-        // A StackPane allows us to layer things on top of each other.
         StackPane root = new StackPane();
         root.getStyleClass().add("landing-root");
 
-        // Background decorative circles
+    
         Pane decorLayer = buildDecorLayer();
 
-        // ── Centre content VBox ────────────────────────────────────────────
-        // A VBox stacks elements vertically (one after another).
-        VBox content = new VBox(18); // 18 is the spacing between elements
+        VBox content = new VBox(18); 
         content.setAlignment(Pos.CENTER);
         content.setMaxWidth(500);
 
-        // Icon / emoji at the top
         Label icon = new Label("🏫");
         icon.setStyle("-fx-font-size: 64px;");
         
-        // Let's make the building glow!
         DropShadow iconGlow = new DropShadow(30, Color.web("#6c63ff"));
         icon.setEffect(iconGlow);
 
-        // Name of the app
         Label title = new Label("CampusQuest");
         title.getStyleClass().add("title-label");
 
@@ -69,21 +57,16 @@ public class LandingView {
         tagline.setWrapText(true);
         tagline.setTextAlignment(TextAlignment.CENTER);
 
-        // Small boxes showing the number of locations/connections
         HBox stats = buildStatsRow();
 
-        // A thin line to separate text from the button
         Separator sep = new Separator();
         sep.setMaxWidth(280);
 
-        // THE MAIN BUTTON: "Start Navigating"
         Button startBtn = new Button("🗺  Start Navigating");
         startBtn.getStyleClass().add("btn-primary");
         
-        // This is what happens when someone clicks the button
         startBtn.setOnAction(e -> launchMapView());
 
-        // Make the button pulse slightly so it looks 'alive'
         ScaleTransition pulse = new ScaleTransition(Duration.millis(1200), startBtn);
         pulse.setFromX(1.0); pulse.setToX(1.04);
         pulse.setFromY(1.0); pulse.setToY(1.04);
@@ -91,25 +74,20 @@ public class LandingView {
         pulse.setCycleCount(Animation.INDEFINITE);
         pulse.play();
 
-        // Add everything to the vertical stack
         content.getChildren().addAll(icon, title, subtitle, tagline, stats, sep, startBtn);
 
-        // Make the whole screen fade in smoothly when it opens
         FadeTransition fadeIn = new FadeTransition(Duration.millis(800), content);
         fadeIn.setFromValue(0); fadeIn.setToValue(1);
         fadeIn.play();
 
         root.getChildren().addAll(decorLayer, content);
 
-        // Create the Scene with a specific width/height
         Scene scene = new Scene(root, 860, 600);
         
-        // Apply our custom CSS styles (like colors and rounded corners)
         scene.getStylesheets().add(getClass().getResource("styles.css").toExternalForm());
         return scene;
     }
 
-    // ── Animated background circles ────────────────────────────────────────
     private Pane buildDecorLayer() {
         Pane pane = new Pane();
         pane.setMouseTransparent(true);

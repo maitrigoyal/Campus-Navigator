@@ -15,25 +15,17 @@ import javafx.util.Duration;
 import com.campusquest.*;
 import java.util.*;
 
-/**
- * MapView is the "Main" screen where the actual magic happens.
- * It contains the interactive map, the sidebars, and the pathfinding controls.
- * 
- * Think of this as the "Dashboard".
- */
+
 public class MapView {
 
-    // --- Design Constants ---
-    // These colors and sizes define how the app looks (Dark Glassmorphism)
-    private static final int   NODE_RADIUS   = 14;              // Size of the building dots
-    private static final Color BG_COLOR      = Color.web("#0d0d1a"); // Deep navy background
-    private static final Color NODE_COLOR    = Color.web("#6c63ff"); // Purple for buildings
-    private static final Color PATH_COLOR    = Color.web("#38ef7d"); // Bright green for the route
-    private static final Color LABEL_COLOR   = Color.web("#c0c0e0"); // Soft white for text
+    private static final int   NODE_RADIUS   = 14;              
+    private static final Color BG_COLOR      = Color.web("#0d0d1a"); 
+    private static final Color NODE_COLOR    = Color.web("#6c63ff"); 
+    private static final Color PATH_COLOR    = Color.web("#38ef7d"); 
+    private static final Color LABEL_COLOR   = Color.web("#c0c0e0"); 
 
 
-    // Scale factor to map data coords → canvas pixels
-    // Data X range: 100–700, Y range: 200–550 → we'll use a 700×500 canvas
+    
     private static final double SCALE_X = 1.0;
     private static final double SCALE_Y = 1.0;
     private static final double OFFSET_X = 20;
@@ -43,7 +35,6 @@ public class MapView {
     private final Graph graph;
     private final HistoryFavoritesSystem hfs;
 
-    // UI refs
     private Canvas canvas;
     private GraphicsContext gc;
     private Label statusLabel;
@@ -51,14 +42,12 @@ public class MapView {
     private ListView<String> historyList;
     private ListView<String> favoritesList;
 
-    // State
     private Location hoveredLocation = null;
     private Location selectedLocation = null;
     private List<Location> currentPath = new ArrayList<>();
     private int pathDistance = 0;
     private Popup infoPopup = null;
 
-    // Map: locationId → ComboBox display string (and reverse)
     private List<Location> locationList;
 
     public MapView(Stage stage, Graph graph, HistoryFavoritesSystem hfs) {
@@ -66,33 +55,25 @@ public class MapView {
         this.graph = graph;
         this.hfs = hfs;
         this.locationList = new ArrayList<>(graph.getAllLocations());
-        // Sort alphabetically for comfortable UX
         locationList.sort(Comparator.comparing(Location::getName));
     }
 
-    // ── Build Scene ─────────────────────────────────────────────────────────
     public Scene buildScene() {
         BorderPane root = new BorderPane();
 
-        // Header
         root.setTop(buildHeader());
 
-        // Left sidebar (History + Favorites)
         root.setLeft(buildLeftSidebar());
 
-        // Right panel (path selector)
         root.setRight(buildRightPanel());
 
-        // Canvas map (centre)
         root.setCenter(buildMapPane());
 
-        // Status bar
         root.setBottom(buildStatusBar());
 
         Scene scene = new Scene(root, 1100, 680);
         scene.getStylesheets().add(getClass().getResource("styles.css").toExternalForm());
 
-        // Initial render
         drawMap();
         refreshHistory();
         refreshFavorites();
@@ -100,7 +81,6 @@ public class MapView {
         return scene;
     }
 
-    // ── Header ──────────────────────────────────────────────────────────────
     private Node buildHeader() {
         HBox header = new HBox(14);
         header.setAlignment(Pos.CENTER_LEFT);
@@ -190,7 +170,6 @@ public class MapView {
         return sidebar;
     }
 
-    // ── Right Panel ───────────────────────────────────────────────────────────
     private Node buildRightPanel() {
         VBox panel = new VBox(10);
         panel.getStyleClass().add("side-panel");
@@ -206,7 +185,6 @@ public class MapView {
         routeTitle.getStyleClass().add("section-title");
         routeTitle.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #c0c0ff;");
 
-        // From
         Label fromLbl = new Label("From:");
         fromLbl.getStyleClass().add("label");
         fromLbl.setStyle("-fx-font-size:12px; -fx-text-fill:#a0a0c0;");
@@ -378,27 +356,20 @@ public class MapView {
         return bar;
     }
 
-    /**
-     * drawMap() is called many times (like a video game loop).
-     * It clears the canvas and redraws everything from scratch.
-     */
+    
     private void drawMap() {
         double w = canvas.getWidth();
         double h = canvas.getHeight();
         gc.clearRect(0, 0, w, h); // Wipe the old drawings
 
-        // 1. Draw the grid and background
         drawGrid(w, h);
 
-        // 2. Draw the normal paths (edges) between buildings
         drawEdges();
 
-        // 3. If a path was found, highlight it in green!
         if (!currentPath.isEmpty()) {
             drawPath();
         }
 
-        // 4. Draw the building dots (nodes) on top
         drawNodes();
     }
 

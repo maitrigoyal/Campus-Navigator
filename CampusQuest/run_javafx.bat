@@ -10,7 +10,7 @@ REM ============================================================
 
 REM ---- MANUAL CONFIGURATION (Only if auto-detect fails) ----
 set MANUAL_JAVA_HOME=
-set JAVAFX_HOME=C:\javafx-sdk-21
+set JAVAFX_HOME=%~dp0javafx-sdk-21.0.2
 set USE_JDK8=false
 
 REM ---- AUTO-DETECT JDK ----

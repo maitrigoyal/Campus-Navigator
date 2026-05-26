@@ -1,6 +1,12 @@
 node_modules/
 bin/
+out/
+temp_bin/
+javafx-sdk-21.0.2/
+javafx.zip
 data/favorites.txt
 data/history.txt
 *.class
 .env
+.idea/
+*.iml
